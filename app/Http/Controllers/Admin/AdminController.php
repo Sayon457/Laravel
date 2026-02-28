@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -14,7 +15,8 @@ class AdminController extends Controller
 
     function categories()
     {
-        return view('admin.category.categoryList');
+        $categories = Category::latest()->get();
+        return view('admin.category.categoryList', compact('categories'));
     }
     function products()
     {
