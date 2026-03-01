@@ -2,6 +2,14 @@
 
 @section('content')
 
+@if(session('message'))
+
+<div class="alert alert-success">
+    <strong>{{session('message')}}</strong>
+</div>
+
+@endif
+
 <div class="container mt-4">
     <h4>Add Category Details</h4>
     <form action="/add-category" method="post">
